@@ -207,7 +207,7 @@ window.addEventListener('scroll', scrollActive)
 
 /*==================== CHANGE BACKGROUND HEADER ====================*/ 
 function scrollHeader(){
-    const nav = dpcument.getElementById('header')
+    const nav = document.getElementById('header')
     //When the scroll is greater than 200 viewpoert height, add the scroll-header class to the header tag
     if(this.scrollY >= 80) nav.classList.add('scroll-header'); else nav.classList.remove('scroll-header')
 }
@@ -273,7 +273,8 @@ function sendMail(){
        alert("Please fill in all fields");
      }else {
        emailjs.send("service_h7g894q","template_g1fi91k",parms)
-        .then(alert("Your message sent succesfully"))
+        .then(() => alert("Your message was sent successfully"))
+        .catch(() => alert("Your message could not be sent. Please try again or email me directly."))
      }
 
 }
